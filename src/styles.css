@@ -2,3 +2,9 @@
 div{
     font-family: 'Roboto', sans-serif;
 }
+div{
+    cursor: none;
+}
+body{
+    overflow: hidden;
+}
