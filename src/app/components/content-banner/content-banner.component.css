@@ -1,0 +1,41 @@
+#bannerAppNavigation{
+    display: flex;
+    background: #35155DB3;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: auto;
+    border-radius: 0% 0% 0% 0%;
+}
+.bannerOptions{
+    padding-right: 20px;
+    padding-left: 20px;
+    padding-bottom: 5px;
+    padding-top: 5px;
+    font-size: 35px;
+    font-weight: bolder;
+    color: white;
+}
+.bannerOptions:hover{
+    background: #8CABFF;
+}
+.linksOption:hover{
+    background: #8CABFF;
+}
+#bannerLinks{
+    position: absolute;
+    background: #35155DB3;
+    right: 0px;
+    top: 0px;
+    /* width: auto; */
+}
+
+.linksOption{
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 5px;
+    padding-right: 5px;
+    font-size: 25px;
+    font-weight: bolder;
+    color: white;
+}

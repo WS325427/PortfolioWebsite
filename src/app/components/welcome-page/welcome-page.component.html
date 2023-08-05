@@ -1,8 +1,12 @@
-<div id="welcomeContainer">
+<div id="backgroundContainer" class="defaultBackgroundAnimation">
     <!-- This div acts as the background -->
 </div>
 
-<div id="welcomeTextContainer">
+<div id="welcomeTextContainer" 
+(click)="transitionToMainContent()"
+*ngIf="welcomePageMode"
+[@inOutAnimation]
+>
     <div id="welcomeText">
         WELCOME
         <div id="dot1">.</div>
@@ -12,4 +16,18 @@
     <div id="welcomeSubText">
         Hope you enjoy the site!
     </div>
+    <div id="clickAnywhereText">
+        Click the text to start
+    </div>
 </div>
+
+<div *ngIf="!welcomePageMode"
+[@inOutAnimation]>
+<app-content-banner (setContentView)="updateContentView($event)"
+></app-content-banner>
+<app-home-content
+*ngIf="chosenContentSegment=='Home'"
+>
+</app-home-content>
+</div>
+
