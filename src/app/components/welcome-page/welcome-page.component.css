@@ -6,13 +6,13 @@
     left:0px;
     z-index:-1;
   }
-  .defaultBackgroundAnimation{
+  .welcomeBackgroundAnimation{
     background: linear-gradient(-45deg, #362222, #171010, #423F3E, #2B2B2B);
     background-size: 400% 400%;
     animation: gradient 15s ease infinite;
   }
-  .contentBackgroundAnimation{
-    background: linear-gradient(-45deg, #1e2b58, #253569, #353283, #48459a);
+  .homeBackgroundAnimation{
+    background: linear-gradient(-5deg, #11327e, #587bb9, #e77d8d, #f9a791, #ffd597);
     background-size: 400% 400%;
     animation: gradient 15s ease infinite;
   }

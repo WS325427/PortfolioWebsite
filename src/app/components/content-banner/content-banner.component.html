@@ -1,29 +1,32 @@
 <div id="contentBannerCorner">
     <div id="bannerAppNavigation">
-        <div class="bannerOptions" (click)="welcomePage()">
+        <div id="welcomeBannerText" class="banner bannerOptions homeBannerHoverBackground" (click)="welcomePage()">
             Welcome Page
         </div>
-        <div class="bannerOptions">
+        <div id="homeBannerText" class="banner bannerOptions homeBannerHoverBackground" (click)="homePage()">
             Home
         </div>
-        <div class="bannerOptions">
+        <div  class="banner bannerOptions homeBannerHoverBackground disabled">
             Projects
         </div>
-        <div class="bannerOptions">
+        <div class="banner bannerOptions homeBannerHoverBackground disabled">
             About
         </div>
 
     </div>
     <div id="bannerLinks">
-        <div class="linksOption">
-            LinkedIn
-        </div>
-        <div class="linksOption">
-            GitHub
-        </div>
-        <div class="linksOption">
-            CV
-        </div>
+
+        <a target="_blank" href="https://www.linkedin.com/in/joshuadalangin/">
+            <div class="banner linksOption homeBannerHoverBackground">LinkedIn</div>
+        </a>
+        <a target="_blank" href="https://github.com/WS325427">
+            <div class="banner linksOption homeBannerHoverBackground">GitHub</div>
+        </a>
+        <a target="_blank" href="https://1drv.ms/b/s!AvrurftevBCmkblUQ5kUg-N1fl6xWw?e=Mn5994">
+            <div class="banner linksOption homeBannerHoverBackground">
+                CV
+            </div>
+        </a>
     </div>
 
 </div>
