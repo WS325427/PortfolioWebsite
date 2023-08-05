@@ -38,7 +38,7 @@ import { Component, AfterContentInit } from '@angular/core';
   ]
 })
 export class WelcomePageComponent implements AfterContentInit{
-  public welcomePageMode:boolean = false
+  public welcomePageMode:boolean = true
   public chosenContentSegment:string = 'Home'
   private defaultContentSegment = "Home"
   ngAfterContentInit(): void {
