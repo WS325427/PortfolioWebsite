@@ -7,17 +7,21 @@ import { ContentBannerComponent } from './components/content-banner/content-bann
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HomeContentComponent } from './components/home-content/home-content.component';
 import { RootContentComponent } from './components/root-content/root-content.component';
+import { PdfViewerModule } from 'ng2-pdf-viewer';
+import { CvContentComponent } from './components/cv-content/cv-content.component';
 @NgModule({
   declarations: [
     AppComponent,
     WelcomePageComponent,
     ContentBannerComponent,
     HomeContentComponent,
-    RootContentComponent
+    RootContentComponent,
+    CvContentComponent
   ],
   imports: [
     BrowserModule,
-    BrowserAnimationsModule
+    BrowserAnimationsModule,
+    PdfViewerModule
   ],
   providers: [],
   bootstrap: [AppComponent]

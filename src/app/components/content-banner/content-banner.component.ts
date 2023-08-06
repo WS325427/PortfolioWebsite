@@ -1,4 +1,4 @@
-import {  Component, EventEmitter, Output,AfterContentInit } from '@angular/core';
+import {  Component, EventEmitter, Output,AfterContentInit, Input } from '@angular/core';
 
 @Component({
   selector: 'app-content-banner',
@@ -6,11 +6,12 @@ import {  Component, EventEmitter, Output,AfterContentInit } from '@angular/core
   styleUrls: ['./content-banner.component.css']
 })
 export class ContentBannerComponent  implements AfterContentInit{
-  public defaultPageView:string = 'Home'
+  @Input() public defaultPageView:string = ''
   ngAfterContentInit(): void {
     this.updatePage(this.defaultPageView)
   }
   @Output() public setContentView = new EventEmitter()
+  @Output() public showCVEmit = new EventEmitter()
 
   private bannerElements = document.getElementsByClassName("banner")
   private bannerBackgroundHoverClassNames:string[] = ['homeBannerHoverBackground','welcomeBannerHoverBackground']
@@ -48,5 +49,8 @@ export class ContentBannerComponent  implements AfterContentInit{
     Array.from(this.bannerElements).forEach((elem:Element)=>{
         elem.classList.add(className)
      })
+  }
+  public showCVPage(){
+    this.showCVEmit.emit(true)
   }
 }

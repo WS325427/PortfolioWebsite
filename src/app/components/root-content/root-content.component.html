@@ -1,20 +1,28 @@
 <div id="backgroundContainer" class="welcomeBackgroundAnimation">
     <!-- This div acts as the background -->
 </div>
-<app-content-banner #banner (setContentView)="updateContentView($event)"
+
+<app-content-banner #banner 
+(setContentView)="updateContentView($event)"
+(showCVEmit)="showCVPage($event)"
+[defaultPageView]="chosenContentSegment"
 ></app-content-banner>
 
 <div
 *ngIf="chosenContentSegment=='Welcome'"
 [@inOutAnimation]
 >
-<app-welcome-page></app-welcome-page>
+    <app-welcome-page></app-welcome-page>
 </div>
 
 <div *ngIf="chosenContentSegment=='Home'"
 [@inOutAnimation]>
-<app-home-content
->
-</app-home-content>
+    <app-home-content
+    >
+    </app-home-content>
 </div>
 
+
+    <div  *ngIf="showCV">
+        <app-cv-content (showCVEmit)="showCVPage($event)"></app-cv-content>
+    </div>

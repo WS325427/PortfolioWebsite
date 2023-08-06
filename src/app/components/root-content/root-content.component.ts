@@ -1,5 +1,5 @@
 import { trigger, state, style, animate, transition } from '@angular/animations';
-import { Component,AfterContentInit,ViewChild,ElementRef } from '@angular/core';
+import { Component,AfterContentInit,ViewChild,ElementRef, AfterViewInit, Input } from '@angular/core';
 import { ContentBannerComponent } from '../content-banner/content-banner.component';
 interface backgroundStyles{
   Welcome:string,
@@ -42,7 +42,8 @@ interface backgroundStyles{
   ]
 })
 export class RootContentComponent{
-  public chosenContentSegment:string = 'Home'
+  @Input() public chosenContentSegment:string = ''
+  public showCV = false
   @ViewChild('banner') private bannerElement!:ContentBannerComponent
 
   private backgroundAnimationClassList:string[] = ['welcomeBackgroundAnimation','homeBackgroundAnimation'] 
@@ -58,5 +59,9 @@ export class RootContentComponent{
       backgroundView!.classList.remove(name)
     })
     backgroundView!.classList.add(this.backgroundStyle[view as keyof backgroundStyles])
+  }
+
+  public showCVPage(value:boolean){
+    this.showCV = value
   }
 }

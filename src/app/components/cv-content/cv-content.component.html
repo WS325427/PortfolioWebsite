@@ -1,0 +1,20 @@
+<div id="pdfContainer">
+    <div id="cvPageControls">
+        <a id="cvDownloadTag" (click)="confirmDownloadCV()" [href]="pdfSrc" target="_blank" download="CV_JoshuaDalangin" style="text-decoration: none;color: white;">
+        <div class="cvControl" id="downloadCVButton">Download</div>
+        </a>
+        <div class="cvControl" id="closeCVButton" (click)="showCVPage(false)">Close</div>
+    </div>
+<pdf-viewer
+    id="pdfContainerComponent"
+    [src]="pdfSrc"
+    [render-text]="false"
+    [original-size]="true"
+    [show-borders]="true"
+    [zoom]="0.7"
+    [autoresize]="true"
+    [zoom-scale]="'page-fit'"
+    style="z-index: 1;"
+>
+</pdf-viewer>
+</div>
