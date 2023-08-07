@@ -21,6 +21,10 @@
     >
     </app-home-content>
 </div>
+<div *ngIf="chosenContentSegment=='About'"
+[@inOutAnimation]>
+    <app-about-content></app-about-content>
+</div>
 
 
     <div  *ngIf="showCV">

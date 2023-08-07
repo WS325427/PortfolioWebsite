@@ -9,6 +9,7 @@ import { HomeContentComponent } from './components/home-content/home-content.com
 import { RootContentComponent } from './components/root-content/root-content.component';
 import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { CvContentComponent } from './components/cv-content/cv-content.component';
+import { AboutContentComponent } from './components/about-content/about-content.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -16,7 +17,8 @@ import { CvContentComponent } from './components/cv-content/cv-content.component
     ContentBannerComponent,
     HomeContentComponent,
     RootContentComponent,
-    CvContentComponent
+    CvContentComponent,
+    AboutContentComponent
   ],
   imports: [
     BrowserModule,

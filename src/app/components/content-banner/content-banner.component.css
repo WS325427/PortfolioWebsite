@@ -22,6 +22,9 @@
 .welcomeBannerHoverBackground:hover{
     background: #2f2d2c;
 }
+.aboutBannerHoverBackground:hover{
+    background-color: #5E5246;
+}
 #bannerLinks{
     position: absolute;
     /* background: #35155DB3; */

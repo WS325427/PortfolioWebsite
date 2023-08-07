@@ -3,7 +3,8 @@ import { Component,AfterContentInit,ViewChild,ElementRef, AfterViewInit, Input }
 import { ContentBannerComponent } from '../content-banner/content-banner.component';
 interface backgroundStyles{
   Welcome:string,
-  Home:string
+  Home:string,
+  About:string
 }
 @Component({
   selector: 'app-root-content',
@@ -46,10 +47,11 @@ export class RootContentComponent{
   public showCV = false
   @ViewChild('banner') private bannerElement!:ContentBannerComponent
 
-  private backgroundAnimationClassList:string[] = ['welcomeBackgroundAnimation','homeBackgroundAnimation'] 
+  private backgroundAnimationClassList:string[] = ['welcomeBackgroundAnimation','homeBackgroundAnimation','aboutBackgroundAnimation'] 
   private backgroundStyle:backgroundStyles = {
     Welcome:"welcomeBackgroundAnimation",
-    Home:"homeBackgroundAnimation"
+    Home:"homeBackgroundAnimation",
+    About:"aboutBackgroundAnimation",
   }
   public updateContentView(view:string){
     this.chosenContentSegment = view

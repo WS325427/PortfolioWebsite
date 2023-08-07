@@ -16,6 +16,11 @@
     background-size: 400% 400%;
     animation: gradient 15s ease infinite;
   }
+  .aboutBackgroundAnimation{
+    background: linear-gradient(5deg, #f7ffff, #cbd6da, #6d859f, #46525e, #14222d);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+  }
 
   @keyframes gradient {
     0% {

@@ -1,0 +1,13 @@
+img{
+    width: 100%;
+    position: absolute;
+    bottom: -120px;
+    max-height: 50%;
+}
+
+#aboutPageText{
+position: absolute;
+top: 10%;
+left: 2%;
+width: 80%;
+}
