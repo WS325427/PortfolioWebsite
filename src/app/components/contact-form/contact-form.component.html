@@ -1,0 +1,15 @@
+<div >
+<form id="emailForm" (submit)="saveForm($event)">
+    <label>Name</label>
+    <input type="text" name="from_name" required placeholder="Required">
+    <label>Email</label>
+    <input type="email" name="emailAddress" id="aboutForm" required placeholder="Required eg: email@email.com">
+    <label>Phone Number</label>
+    <input type="tel" pattern="[0-9]{11}" name="phone_number" placeholder="Optional eg: 07777777777">
+    <label>Message</label>
+    <textarea id="messageBox" placeholder="Add your message here" value="Add your message here" required name="message"></textarea>
+    <input id="submitMessageForm" type="submit" value="Send Message">
+</form>
+
+<re-captcha style="position: absolute;" *ngIf="showCaptcha" (resolved)="resolved($event)" siteKey={{captchaKey}} (errored)="captchaError($event)"></re-captcha>
+</div>

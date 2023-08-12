@@ -1,0 +1,7 @@
+#emailForm{
+    display: grid;
+    grid-template-rows: auto auto auto auto auto auto auto 50% auto;
+}
+label{
+    font-size: 2vw;
+}

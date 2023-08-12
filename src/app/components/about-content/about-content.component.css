@@ -11,3 +11,19 @@ top: 10%;
 left: 2%;
 width: 80%;
 }
+
+#aboutTextContent{
+    font-size: 2.5vw;
+    font-weight: bold;
+}
+
+#contactFormContainer{
+    bottom: 25%;
+    position: absolute;
+    width: 50%;
+    margin-left: 25%;
+    background: #ffffffcc;
+}
+#contactFormDescription{
+    font-size: 2.5vw;
+}

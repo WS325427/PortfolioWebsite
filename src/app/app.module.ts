@@ -10,6 +10,8 @@ import { RootContentComponent } from './components/root-content/root-content.com
 import { PdfViewerModule } from 'ng2-pdf-viewer';
 import { CvContentComponent } from './components/cv-content/cv-content.component';
 import { AboutContentComponent } from './components/about-content/about-content.component';
+import { ContactFormComponent } from './components/contact-form/contact-form.component';
+import { RecaptchaModule } from 'ng-recaptcha';
 @NgModule({
   declarations: [
     AppComponent,
@@ -18,12 +20,14 @@ import { AboutContentComponent } from './components/about-content/about-content.
     HomeContentComponent,
     RootContentComponent,
     CvContentComponent,
-    AboutContentComponent
+    AboutContentComponent,
+    ContactFormComponent
   ],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
-    PdfViewerModule
+    PdfViewerModule,
+    RecaptchaModule
   ],
   providers: [],
   bootstrap: [AppComponent]
