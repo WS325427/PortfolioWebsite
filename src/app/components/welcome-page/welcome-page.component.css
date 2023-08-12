@@ -34,8 +34,11 @@
   bottom: 0px;
 }
 #palmTreeContainer{
-    height: 50%;
-    pointer-events: none;
+  height: 100%;
+  pointer-events: none;
+  width: 100%;
+  position: absolute;
+  top: 53vw;
 }
 #myName{
     font-size: 90px;   

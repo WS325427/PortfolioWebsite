@@ -5,13 +5,12 @@
         </a>
         <div class="cvControl" id="closeCVButton" (click)="showCVPage(false)">Close</div>
     </div>
-<pdf-viewer
+<pdf-viewer style="max-width: 100vw;max-height: 85vh;top: 1%;"
     id="pdfContainerComponent"
     [src]="pdfSrc"
     [render-text]="false"
-    [original-size]="true"
     [show-borders]="true"
-    [zoom]="0.7"
+    [zoom]="pdfZoom"
     [autoresize]="true"
     [zoom-scale]="'page-fit'"
 
