@@ -4,7 +4,8 @@ import { ContentBannerComponent } from '../content-banner/content-banner.compone
 interface backgroundStyles{
   Welcome:string,
   Home:string,
-  About:string
+  About:string,
+  Project:string
 }
 @Component({
   selector: 'app-root-content',
@@ -47,11 +48,12 @@ export class RootContentComponent{
   public showCV = false
   @ViewChild('banner') private bannerElement!:ContentBannerComponent
 
-  private backgroundAnimationClassList:string[] = ['welcomeBackgroundAnimation','homeBackgroundAnimation','aboutBackgroundAnimation'] 
+  private backgroundAnimationClassList:string[] = ['welcomeBackgroundAnimation','homeBackgroundAnimation','aboutBackgroundAnimation','projectBackgroundAnimation'] 
   private backgroundStyle:backgroundStyles = {
     Welcome:"welcomeBackgroundAnimation",
     Home:"homeBackgroundAnimation",
     About:"aboutBackgroundAnimation",
+    Project:"projectBackgroundAnimation"
   }
   public updateContentView(view:string){
     this.chosenContentSegment = view

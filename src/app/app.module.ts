@@ -12,6 +12,7 @@ import { CvContentComponent } from './components/cv-content/cv-content.component
 import { AboutContentComponent } from './components/about-content/about-content.component';
 import { ContactFormComponent } from './components/contact-form/contact-form.component';
 import { RecaptchaModule } from 'ng-recaptcha';
+import { ProjectContentComponent } from './components/project-content/project-content.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -21,7 +22,8 @@ import { RecaptchaModule } from 'ng-recaptcha';
     RootContentComponent,
     CvContentComponent,
     AboutContentComponent,
-    ContactFormComponent
+    ContactFormComponent,
+    ProjectContentComponent
   ],
   imports: [
     BrowserModule,

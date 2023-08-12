@@ -21,6 +21,10 @@
     >
     </app-home-content>
 </div>
+<div *ngIf="chosenContentSegment=='Project'"
+[@inOutAnimation]>
+    <app-project-content></app-project-content>
+</div>
 <div *ngIf="chosenContentSegment=='About'"
 [@inOutAnimation]>
     <app-about-content></app-about-content>

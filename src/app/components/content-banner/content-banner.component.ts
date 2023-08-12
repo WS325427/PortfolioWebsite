@@ -14,7 +14,7 @@ export class ContentBannerComponent  implements AfterContentInit{
   @Output() public showCVEmit = new EventEmitter()
 
   private bannerElements = document.getElementsByClassName("banner")
-  private bannerBackgroundHoverClassNames:string[] = ['homeBannerHoverBackground','welcomeBannerHoverBackground','aboutBannerHoverBackground']
+  private bannerBackgroundHoverClassNames:string[] = ['homeBannerHoverBackground','welcomeBannerHoverBackground','aboutBannerHoverBackground','projectBannerHoverBackground']
   public welcomePage(){
     this.setContentView.emit("Welcome")
     this.removeCommonBannerStyling()
@@ -27,6 +27,12 @@ export class ContentBannerComponent  implements AfterContentInit{
     this.addBackgroundHoverClass("homeBannerHoverBackground")
     document.getElementById('homeBannerText')!.style.fontWeight = '600'
   }
+  public projectPage(){
+    this.setContentView.emit("Project")
+    this.removeCommonBannerStyling()
+    this.addBackgroundHoverClass("projectBannerHoverBackground")
+    document.getElementById('projectBannerText')!.style.fontWeight = '600'
+  }
   public aboutPage(){
     this.setContentView.emit("About")
     this.removeCommonBannerStyling()
@@ -38,6 +44,7 @@ export class ContentBannerComponent  implements AfterContentInit{
       Home:()=>this.homePage(),
       Welcome:()=>this.welcomePage(),
       About:()=>this.aboutPage(),
+      Project:()=>this.projectPage(),
     }
     pageNavigate[pageName]()
   }
