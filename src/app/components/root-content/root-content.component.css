@@ -120,6 +120,7 @@
     width: 100%;
     top: 0px;
     left: 0px;
+    z-index: 1;
   }
   app-home-content{
     width: 100%;
@@ -161,4 +162,7 @@
 }
 .cvControl:hover{
   background: #ae7a51;
+}
+#cvContent{
+  z-index: 3;
 }

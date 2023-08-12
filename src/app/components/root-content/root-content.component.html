@@ -31,6 +31,6 @@
 </div>
 
 
-    <div  *ngIf="showCV">
+    <div  id="cvContent"*ngIf="showCV">
         <app-cv-content (showCVEmit)="showCVPage($event)"></app-cv-content>
     </div>
