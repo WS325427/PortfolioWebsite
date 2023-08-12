@@ -81,5 +81,5 @@ export class AppComponent implements AfterViewInit{
       }
     },1000)
   }
-  title = 'PortfolioWebsite';
+  title = 'JoshuaDalanginPortfolio';
 }

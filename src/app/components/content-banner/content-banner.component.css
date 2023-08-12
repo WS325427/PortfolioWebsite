@@ -16,10 +16,10 @@
     font-weight: normal;
     color: white;
 }
-.homeBannerHoverBackground:hover{
+.welcomeBannerHoverBackground:hover{
     background: #97C1FF;
 }
-.welcomeBannerHoverBackground:hover{
+.homeBannerHoverBackground:hover{
     background: #2f2d2c;
 }
 .aboutBannerHoverBackground:hover{
