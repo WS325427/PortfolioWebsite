@@ -13,6 +13,7 @@ import { AboutContentComponent } from './components/about-content/about-content.
 import { ContactFormComponent } from './components/contact-form/contact-form.component';
 import { RecaptchaModule } from 'ng-recaptcha';
 import { ProjectContentComponent } from './components/project-content/project-content.component';
+import { DigitalClockComponent } from './components/digital-clock/digital-clock.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -23,7 +24,8 @@ import { ProjectContentComponent } from './components/project-content/project-co
     CvContentComponent,
     AboutContentComponent,
     ContactFormComponent,
-    ProjectContentComponent
+    ProjectContentComponent,
+    DigitalClockComponent
   ],
   imports: [
     BrowserModule,

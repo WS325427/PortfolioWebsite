@@ -29,14 +29,13 @@
     }
   }
 
-  #welcomeTextContainer{
+  #welcomePageContainer{
     position: absolute;
-    height: 40%;
-    width: auto;
-    bottom: 10%;
-    left: 10%;
-    color: white;
+    height: 100%;
+    width: 100%;
     z-index: 1;
+    top: 0px;
+    left: 0px;
   }
 
   @keyframes fadeIn {
@@ -63,15 +62,12 @@
 
 
   #welcomeSubText{
-    font-size: 38px;
+    font-size: 5vh;
     margin-left: 5%;
+    color: white;
+    bottom: 50%;
+    position: absolute;
     animation: fadeIn 5s ;
-  }
-  #clickAnywhereText{
-    margin-top: 20px;
-    font-size: 20px;
-    margin-left: 5%;
-    animation: fadeLate 3s ;
   }
 
   .fadeOutElement{
@@ -87,4 +83,10 @@
   app-home-content{
     width: 100%;
     height: 100%;
+  }
+  #digitalClockContainer{
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+    width: 40%;
   }
