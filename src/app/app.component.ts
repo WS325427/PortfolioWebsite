@@ -1,11 +1,14 @@
 import { AfterContentInit, AfterViewInit, Component, ElementRef, HostListener, ViewChild } from '@angular/core';
-
+import { AppDataService } from './services/app-data.service';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
 export class AppComponent implements AfterViewInit{
+  constructor(private data:AppDataService){}
+  public dataInitialised = false
+
   private circleSize = 16
   private circleSizePx = `${this.circleSize}px`
   private pixelEdgeBuffer = 2
@@ -20,7 +23,31 @@ export class AppComponent implements AfterViewInit{
   private mouseIdleResizeId:any
   ngAfterViewInit(): void {
     this.initialiseCircleMouse()
+    fetch('https://api.ipify.org?format=json')
+    .then(response => response.json())
+    .then(data => {this.data.ip = data.ip
+      this.ipDetails()
+    })
+    .finally(()=>{
+      
+    });
   }
+
+  private ipDetails(){
+    fetch(`http://ip-api.com/json/${this.data.ip}`)
+    .then(response=>response.json())
+    .then(data=>{
+      this.data.ipDetails = data
+    })
+    .catch(error=>{
+      console.log("Weather data unavailable")
+    })
+    .finally(()=>{
+      this.dataInitialised=true
+    })
+  }
+
+
   @HostListener('mousemove', ['$event'])
   handleMousemove(event:MouseEvent) {
 

@@ -1,0 +1,21 @@
+<div id="weatherContainer">
+    <div id="chartWeatherContainer">
+        <div id="cityCurrentTemp">
+            <div>
+            {{city}}: {{currentTemp}}
+        </div>
+        <div> ℃</div>
+        </div>
+        <ngx-charts-line-chart style="fill: white;"
+        *ngIf="dataInitialised"
+        [view]="chartDimensions"
+        [results]="lineChartDataSet"
+        [showGridLines]="false"
+        [xAxisLabel]="'Date'"
+        [yAxisLabel]="'Temperature (Celsius)'"
+        [xAxis]="true"
+        [autoScale]="true"
+        >
+        </ngx-charts-line-chart>
+    </div>
+</div>

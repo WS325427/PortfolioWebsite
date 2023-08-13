@@ -1,23 +1,18 @@
-import { AfterContentInit, Component } from '@angular/core';
-import { Form } from '@angular/forms';
+import { Component } from '@angular/core';
 import emailjs, { EmailJSResponseStatus } from '@emailjs/browser';
+import { AppDataService } from 'src/app/services/app-data.service';
 @Component({
   selector: 'app-contact-form',
   templateUrl: './contact-form.component.html',
   styleUrls: ['./contact-form.component.css']
 })
 
-export class ContactFormComponent implements AfterContentInit{
+export class ContactFormComponent {
+  constructor(private data:AppDataService){}
   public captchaKey:string = '6LdIKJwnAAAAADvF-wMLeZjD6knXUtNXI2WbNEY5'
   public client_info:string = ''
   public showCaptcha:boolean = false
   private formDataSaved:FormData = {} as FormData
-  private ip:string = ''
-  ngAfterContentInit(): void {
-    fetch('https://api.ipify.org?format=json')
-    .then(response => response.json())
-    .then(data => this.ip =data.ip);
-  }
 
   private clientDataExtract:any = {
 
@@ -48,7 +43,7 @@ export class ContactFormComponent implements AfterContentInit{
     })
     formObject["g-recaptcha-response"]=event
     let formClientObject:Record<string,any> = {}
-    formClientObject["ip"]=this.ip
+    formClientObject["ip"]=this.data.ip
     Object.keys(this.clientDataExtract).forEach((key)=>{
       formClientObject[key]=this.clientDataExtract[key]()
     })

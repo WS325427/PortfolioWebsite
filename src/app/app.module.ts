@@ -14,6 +14,8 @@ import { ContactFormComponent } from './components/contact-form/contact-form.com
 import { RecaptchaModule } from 'ng-recaptcha';
 import { ProjectContentComponent } from './components/project-content/project-content.component';
 import { DigitalClockComponent } from './components/digital-clock/digital-clock.component';
+import { WeatherComponent } from './components/weather/weather.component';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
 @NgModule({
   declarations: [
     AppComponent,
@@ -25,13 +27,15 @@ import { DigitalClockComponent } from './components/digital-clock/digital-clock.
     AboutContentComponent,
     ContactFormComponent,
     ProjectContentComponent,
-    DigitalClockComponent
+    DigitalClockComponent,
+    WeatherComponent
   ],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
     PdfViewerModule,
-    RecaptchaModule
+    RecaptchaModule,
+    NgxChartsModule
   ],
   providers: [],
   bootstrap: [AppComponent]
