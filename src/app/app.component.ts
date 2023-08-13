@@ -34,7 +34,8 @@ export class AppComponent implements AfterViewInit{
   }
 
   private ipDetails(){
-    fetch(`http://ip-api.com/json/${this.data.ip}`)
+    
+    fetch(`https://ipapi.co/${this.data.ip}/json/`)
     .then(response=>response.json())
     .then(data=>{
       this.data.ipDetails = data

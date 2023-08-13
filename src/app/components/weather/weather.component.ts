@@ -23,7 +23,7 @@ export class WeatherComponent implements AfterContentInit{
  
   ngAfterContentInit(): void {
     this.city = this.data.ipDetails.city
-    if(!this.data.ipDetails.lat)return
+    if(!this.data.ipDetails.latitude)return
 
     this.calculateChartDimensions()
     if(Object.keys(this.data.weatherData).length){
@@ -32,8 +32,8 @@ export class WeatherComponent implements AfterContentInit{
       return
     }
 
-    this.latitude=this.data.ipDetails.lat
-    this.longitude=this.data.ipDetails.lon
+    this.latitude=this.data.ipDetails.latitude
+    this.longitude=this.data.ipDetails.longitude
     this.timeZone = this.data.ipDetails.timezone
 
 
