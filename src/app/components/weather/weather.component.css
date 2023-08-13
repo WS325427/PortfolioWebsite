@@ -1,22 +1,30 @@
-#weatherContainer{
+/* #weatherContainer{
     position: absolute;
     top: 0px;
     left: 0px;
     width: 100%;
     height: 100%;
-}
+} */
 #chartWeatherContainer{
     position: absolute;
-    margin-left: 5%;
-    bottom: 20vw;
-    width: 10vh;
-    height: 10vh;
+    bottom: 58vh;
+    right: 0px;
 }
 #cityCurrentTemp{
-    width: 50vw;
     color: white;
     font-size: 4vw;
     display: flex;
     margin-left: 5%;
     justify-content: left;
+}
+#weatherTableContainer{
+    position: absolute;
+    width: 40vw;
+    right: 0;
+    bottom: 20%;
+
+}
+#weatherTable{
+    color: white;
+    font-size: 2vw;
 }

@@ -28,6 +28,7 @@ export class WeatherComponent implements AfterContentInit{
     this.calculateChartDimensions()
     if(Object.keys(this.data.weatherData).length){
       this.reformatDataToLineChart(this.data.weatherData)
+      this.buildWeatherTable(this.data.weatherData)
       this.currentTemp = (this.data.weatherData as any).current_weather.temperature
       return
     }
@@ -52,9 +53,52 @@ export class WeatherComponent implements AfterContentInit{
       this.data.weatherData = data
       this.currentTemp = data.current_weather.temperature
       this.reformatDataToLineChart(data)
+      this.buildWeatherTable(data)
     })
   }
 
+  private buildWeatherTable(data:any){
+    console.log(data)
+    const tableContainer = document.getElementById("weatherTable")
+    const tableElement = document.createElement('table')
+    tableElement.id = 'tableContainer'
+
+    const maxTemp = data.daily.temperature_2m_max as []
+    const minTemp = data.daily.temperature_2m_min as []
+    const time = data.daily.time as []
+    const tableHeaders:Record<string,any> = {
+      Date:time,
+      Max:maxTemp,
+      Min:minTemp
+    }
+
+    //build header
+    Object.keys(tableHeaders).forEach((key:any)=>{
+      const tableHead = document.createElement('th')
+      tableHead.innerHTML = key
+      tableElement.append(tableHead)
+    })
+ 
+    
+    //build datarows
+    time.forEach((date,index)=>{
+      const tableRow = document.createElement('tr')
+      Object.keys(tableHeaders).forEach((category=>{
+        const tableData = document.createElement('td')
+        tableData.style.border ='solid 1px gray'
+        tableData.innerHTML = tableHeaders[category][index]
+        tableRow.append(tableData)
+      }))
+      tableElement.append(tableRow)
+    })
+    tableElement!.style.width='100%'
+    tableElement!.style.height='100%'
+    tableElement!.style.textAlign='center'
+    tableContainer!.append(tableElement)
+
+
+
+  }
   private reformatDataToLineChart(data:any){
     let lineDataFormatted:any[] = []
     const categories = data.daily.time as []

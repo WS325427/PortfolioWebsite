@@ -27,3 +27,10 @@ width: 80%;
 #contactFormDescription{
     font-size: 2.5vw;
 }
+#aboutPageContainer{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0px;
+    left: 0px;
+}
