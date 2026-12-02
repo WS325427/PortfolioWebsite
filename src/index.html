@@ -1,18 +1,1430 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <title>JoshuaDalanginPortfolio</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="ShilohFace.ico">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12355B">
+  <title>Joshua Dalangin — Analytics, places, people</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #12355B;
+      --plum: #420039;
+      --crimson: #D72638;
+      --signal: #FF570A;
+      --ink: #FFFFFF;
+      --ink-bright: #FFFFFF;
+      --muted: #E4D9E2;
+      --line: rgba(255, 255, 255, .2);
+      --max: 1240px;
+      --serif: Newsreader, Georgia, serif;
+      --sans: "DM Sans", system-ui, sans-serif;
+      --mono: "DM Mono", monospace;
+    }
 
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.55 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--ink-bright);
+      outline-offset: 4px;
+    }
+    ::selection { background: var(--ink-bright); color: var(--bg); }
+    [hidden] { display: none !important; }
+    .wrap { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
+
+    /* Header & Navigation */
+    .mast {
+      height: 76px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(18, 53, 91, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, .14);
+    }
+    .mast-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font: 500 1.15rem var(--serif);
+      text-decoration: none;
+      letter-spacing: -.02em;
+    }
+    .brand span { color: var(--signal); }
+    nav { display: flex; align-items: center; gap: 34px; }
+    nav a {
+      font-size: .88rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    nav a:hover,
+    nav a[aria-current="page"] { color: var(--ink); }
+    nav a[aria-current="page"]:after {
+      content: "";
+      display: block;
+      height: 2px;
+      background: var(--signal);
+      margin-top: 5px;
+    }
+
+    /* Hero & Three.js Scene */
+    main { min-height: 70vh; }
+    .home-hero {
+      min-height: min(790px, calc(100svh - 76px));
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .home-hero.scene-fallback {
+      background:
+        radial-gradient(ellipse at 78% 34%, rgba(215, 38, 56, .42) 0%, transparent 48%),
+        radial-gradient(ellipse at 65% 78%, rgba(255, 87, 10, .25) 0%, transparent 45%),
+        linear-gradient(145deg, var(--bg) 0%, var(--plum) 100%);
+    }
+    .home-hero.scene-fallback:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(90deg, transparent 20%, #000 85%);
+    }
+    #scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      display: block;
+    }
+    .scene-wash {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(18, 53, 91, .96) 0%, rgba(18, 53, 91, .9) 35%, rgba(18, 53, 91, .24) 76%, rgba(18, 53, 91, .2) 100%),
+        linear-gradient(0deg, rgba(18, 53, 91, .72), transparent 36%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      min-height: min(790px, calc(100svh - 76px));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 68px 0 52px;
+      position: relative;
+    }
+    .hero-copy {
+      max-width: 680px;
+      animation: arrive .85s cubic-bezier(.2, .8, .2, 1) both;
+    }
+    .kicker {
+      font: 500 .72rem var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-bright);
+      margin: 0 0 23px;
+    }
+    .hero-copy h1 {
+      font: 400 clamp(3.6rem, 8vw, 7.7rem)/.9 var(--serif);
+      letter-spacing: -.055em;
+      max-width: 9ch;
+      margin: 0;
+      text-wrap: balance;
+    }
+    .hero-copy h1 em { font-weight: 400; color: var(--signal); }
+    .hero-copy .intro {
+      max-width: 480px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin: 26px 0 0;
+    }
+    .hero-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+    .path-link {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      text-decoration: none;
+      padding: 15px 17px;
+      min-width: 196px;
+      border: 1px solid rgba(255, 255, 255, .48);
+      background: rgba(66, 0, 57, .78);
+      font-weight: 600;
+      font-size: .92rem;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .path-link span:last-child { color: var(--ink-bright); font-size: 1.1rem; }
+    .path-link:hover {
+      background: var(--ink-bright);
+      color: var(--bg);
+      border-color: var(--ink-bright);
+      transform: translateY(-2px);
+    }
+    .path-link:hover span:last-child { color: var(--bg); }
+    .path-link.secondary {
+      border-color: rgba(255, 255, 255, .22);
+      color: var(--muted);
+    }
+    .scene-meta {
+      position: absolute;
+      right: 0;
+      bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 400 .67rem var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--signal);
+      box-shadow: 0 0 16px rgba(255, 87, 10, .72);
+    }
+
+    /* Home Lower */
+    .home-lower { padding: 85px 0 100px; }
+    .home-lower-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .home-lower h2,
+    .page-head h1 {
+      font: 400 clamp(2.6rem, 5vw, 4.5rem)/.98 var(--serif);
+      letter-spacing: -.045em;
+      margin: 0;
+    }
+    .home-lower p { color: var(--muted); max-width: 54ch; margin: 17px 0 0; }
+    .home-feature {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      padding: 23px 0;
+      border-top: 1px solid var(--line);
+      text-decoration: none;
+    }
+    .home-feature:last-child { border-bottom: 1px solid var(--line); }
+    .home-feature small,
+    .eyebrow {
+      font: 400 .68rem var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-bright);
+    }
+    .home-feature h3 { font: 500 1.2rem var(--serif); margin: 5px 0 0; }
+    .home-feature .arrow { font-size: 1.25rem; color: var(--ink-bright); }
+
+    /* Shared Page Layout */
+    .page { padding: 82px 0 104px; }
+    .page-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(240px, .6fr);
+      align-items: end;
+      gap: 52px;
+      padding-bottom: 46px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-head h1 { font-size: clamp(3.5rem, 8vw, 7rem); }
+    .page-head p { color: var(--muted); max-width: 42ch; margin: 0 0 4px; }
+    .page-head .eyebrow { grid-column: 1 / -1; margin: 0 0 -32px; }
+    .section-label {
+      font: 400 .7rem var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    /* Projects & Art */
+    .projects { padding-top: 46px; }
+    .project {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 46px;
+      padding: 30px 0 44px;
+      border-bottom: 1px solid var(--line);
+      align-items: center;
+    }
+    .project:nth-child(even) .project-art { order: 2; }
+    .project-art {
+      min-height: 330px;
+      position: relative;
+      overflow: hidden;
+      background: var(--plum);
+      display: flex;
+      align-items: flex-end;
+      padding: 18px;
+    }
+    .project-art:before,
+    .project-art:after { content: ""; position: absolute; inset: 0; }
+    .project-art .art-label {
+      position: relative;
+      z-index: 1;
+      font: 400 .66rem var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: var(--bg);
+      padding: 7px 10px;
+      color: var(--ink-bright);
+    }
+    .art-city {
+      background: radial-gradient(ellipse at 72% 30%, #D72638 0%, transparent 34%), linear-gradient(160deg, #12355B, #420039 65%);
+    }
+    .art-city:before {
+      inset: 15% 10% 0;
+      background:
+        linear-gradient(90deg, transparent 4%, #420039 4% 8%, transparent 8% 18%, #4B164A 18% 23%, transparent 23% 34%, #D72638 34% 41%, transparent 41%),
+        linear-gradient(0deg, #12355B 0 20%, transparent 20%);
+      clip-path: polygon(0 22%, 15% 22%, 15% 0, 28% 0, 28% 32%, 45% 32%, 45% 8%, 61% 8%, 61% 25%, 77% 25%, 77% 2%, 100% 2%, 100% 100%, 0 100%);
+    }
+    .art-city:after {
+      background: repeating-linear-gradient(120deg, transparent 0 39px, rgba(255, 87, 10, .5) 40px 42px, transparent 43px 67px);
+      mask-image: linear-gradient(90deg, transparent, #000 50%, #000);
+    }
+    .art-station {
+      background: radial-gradient(ellipse at 52% 110%, #FF570A 0%, transparent 56%), linear-gradient(145deg, #12355B, #420039);
+    }
+    .art-station:before {
+      inset: 13% 10% 12%;
+      border: 1px solid rgba(255, 255, 255, .5);
+      background: repeating-linear-gradient(90deg, transparent 0 13%, rgba(255, 255, 255, .18) 13.2% 13.7%, transparent 14% 25%);
+      transform: perspective(300px) rotateX(-8deg);
+    }
+    .art-station:after {
+      height: 1px;
+      top: 61%;
+      background: var(--crimson);
+      box-shadow: 0 22px 0 rgba(215, 38, 56, .72), 0 -28px 0 rgba(255, 87, 10, .72);
+    }
+    .project-copy h2 {
+      font: 400 clamp(2rem, 3vw, 3.1rem)/1 var(--serif);
+      letter-spacing: -.035em;
+      margin: 8px 0 14px;
+    }
+    .project-copy p { color: var(--muted); max-width: 48ch; margin: 0; }
+    .project-meta { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 20px; }
+    .tag {
+      font: 400 .66rem var(--mono);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, .4);
+      padding: 5px 8px;
+    }
+    .project-link {
+      display: inline-flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 24px;
+      text-decoration: none;
+      color: var(--ink-bright);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+    .project-link:hover { color: var(--signal); }
+    .project-link span { font-size: 1.05rem; }
+    .project-footnote {
+      font: 400 .69rem var(--mono);
+      color: var(--muted);
+      margin-top: 28px;
+    }
+
+    /* Career & Stack Sections (Profession) */
+    .career-section { padding-top: 56px; }
+    .career-list { border-top: 1px solid var(--line); }
+    .career-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 28px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .career-period {
+      font: 400 .72rem var(--mono);
+      color: var(--signal);
+      letter-spacing: .04em;
+    }
+    .career-row h3 {
+      font: 500 1.25rem var(--serif);
+      margin: 0 0 8px;
+    }
+    .career-row p {
+      color: var(--muted);
+      margin: 0;
+      max-width: 62ch;
+      font-size: .95rem;
+    }
+    .stack-section { padding-top: 64px; }
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .stack-col { padding: 22px 18px 25px 0; }
+    .stack-col + .stack-col { padding-left: 22px; border-left: 1px solid var(--line); }
+    .stack-col h3 { font: 500 .75rem var(--mono); color: var(--ink-bright); margin: 0 0 13px; }
+    .stack-col p { color: var(--muted); font-size: .9rem; line-height: 1.9; margin: 0; }
+
+    /* Pipeline & Town Explorer (Labs) */
+    .pipeline-strip {
+      margin-top: 38px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: rgba(66, 0, 57, .35);
+    }
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pipeline-step {
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(18, 53, 91, .72);
+    }
+    .pipeline-step strong {
+      display: block;
+      font: 500 .72rem var(--mono);
+      color: var(--signal);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 6px;
+    }
+    .pipeline-step span { font-size: .84rem; color: var(--muted); }
+    .town-explorer {
+      margin-top: 20px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: rgba(18, 53, 91, .6);
+    }
+    .town-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .town-bar label {
+      font: 400 .72rem var(--mono);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .town-bar select {
+      background: var(--plum);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, .35);
+      padding: 6px 12px;
+      font: 400 .85rem var(--sans);
+    }
+    .town-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .town-metric {
+      padding: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .town-metric small {
+      display: block;
+      font: 400 .65rem var(--mono);
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .town-metric strong {
+      display: block;
+      font: 500 1.25rem var(--serif);
+      margin-top: 4px;
+    }
+
+    /* Lifestyle Grid & Bench Ratings */
+    .life-intro { max-width: 650px; }
+    .life-intro p { max-width: 45ch; }
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .life-item {
+      position: relative;
+      min-height: 290px;
+      grid-column: span 4;
+      overflow: hidden;
+      background: var(--plum);
+    }
+    .life-item:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(18, 53, 91, .88) 0%, rgba(18, 53, 91, .2) 55%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .life-item:first-child { grid-column: span 8; min-height: 430px; }
+    .life-item:nth-child(4) { grid-column: span 5; }
+    .life-item:nth-child(5) { grid-column: span 7; }
+    .life-visual { position: absolute; inset: 0; overflow: hidden; }
+    .life-visual:before,
+    .life-visual:after { content: ""; position: absolute; }
+    .life-item h2 {
+      position: absolute;
+      left: 21px;
+      bottom: 17px;
+      margin: 0;
+      font: 400 1.9rem var(--serif);
+      z-index: 2;
+    }
+    .life-item .placeholder {
+      position: absolute;
+      left: 21px;
+      top: 18px;
+      z-index: 2;
+      font: 400 .63rem var(--mono);
+      letter-spacing: .08em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+    .visual-bjj { background: radial-gradient(ellipse at 55% 68%, #D72638 0%, transparent 42%), linear-gradient(145deg, #12355B, #420039); }
+    .visual-bjj:before {
+      width: 64%;
+      height: 78%;
+      left: 18%;
+      bottom: -12%;
+      border: 1px solid rgba(255, 87, 10, .5);
+      border-radius: 50%;
+      transform: rotate(-18deg);
+      box-shadow: 0 0 0 28px rgba(255, 87, 10, .06), 0 0 0 56px rgba(255, 87, 10, .04);
+    }
+    .visual-gym { background: linear-gradient(140deg, #D72638, #420039); }
+    .visual-gym:before {
+      inset: 18% 10% 0;
+      background:
+        radial-gradient(circle at 20% 25%, #FF570A 0 9px, transparent 10px),
+        radial-gradient(circle at 52% 57%, #FF570A 0 11px, transparent 12px),
+        radial-gradient(circle at 82% 26%, #FF570A 0 8px, transparent 9px),
+        linear-gradient(110deg, transparent 0 18%, rgba(242, 240, 233, .18) 18.3% 19%, transparent 19.3% 50%, rgba(255, 255, 255, .14) 50.3% 51%, transparent 51.3%);
+    }
+    .visual-boulder { background: linear-gradient(160deg, #12355B, #420039); }
+    .visual-boulder:before {
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 25% 53%, #FF570A 0 8px, transparent 9px),
+        radial-gradient(ellipse at 52% 27%, #FFFFFF 0 11px, transparent 12px),
+        radial-gradient(ellipse at 81% 68%, #D72638 0 9px, transparent 10px),
+        linear-gradient(120deg, transparent 10%, #420039 10% 38%, transparent 38% 52%, #12355B 52% 77%, transparent 77%);
+    }
+    .visual-hike { background: linear-gradient(160deg, #D72638, #12355B 55%, #420039); }
+    .visual-hike:before {
+      inset: 12% 0 0;
+      background:
+        linear-gradient(145deg, transparent 0 39%, #D72638 39.3% 56%, transparent 56.3%),
+        linear-gradient(35deg, transparent 0 40%, #420039 40.3% 68%, transparent 68.3%);
+    }
+    .visual-dog { background: radial-gradient(ellipse at 50% 80%, #D72638 0%, transparent 37%), linear-gradient(140deg, #420039, #12355B); }
+    .visual-dog:before {
+      width: 130px;
+      height: 108px;
+      left: calc(50% - 65px);
+      top: 24%;
+      border-radius: 46% 50% 40% 44%;
+      background: #FF570A;
+      transform: rotate(-8deg);
+      box-shadow: 23px 36px 0 -29px #420039, -23px 36px 0 -29px #420039;
+    }
+    .visual-dog:after {
+      width: 50px;
+      height: 48px;
+      left: calc(50% + 24px);
+      top: 22%;
+      border-radius: 45%;
+      background: #FFFFFF;
+      box-shadow: 16px 25px 0 -20px #420039;
+    }
+    .life-caption { margin-top: 22px; color: var(--muted); font: 400 .7rem var(--mono); }
+
+    /* Bench & Food Field Notes */
+    .field-notes { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .note-card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      background: rgba(66, 0, 57, .32);
+    }
+    .note-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .note-top h3 { font: 500 1.15rem var(--serif); margin: 0; }
+    .note-score { font: 500 .75rem var(--mono); color: var(--signal); white-space: nowrap; }
+    .note-card p { font-size: .88rem; color: var(--muted); margin: 0 0 12px; }
+    .note-criteria { font: 400 .66rem var(--mono); color: var(--ink-bright); opacity: .85; }
+
+    /* Community Chat Rooms */
+    .community {
+      padding: 64px 0;
+      border-top: 1px solid var(--line);
+    }
+    .community-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 32px;
+      margin-top: 24px;
+    }
+    .room-list { display: flex; flex-direction: column; gap: 8px; }
+    .room-btn {
+      text-align: left;
+      padding: 12px 14px;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font: 400 .82rem var(--mono);
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .room-btn[aria-pressed="true"] {
+      background: var(--plum);
+      border-color: var(--signal);
+      color: var(--ink);
+    }
+    .chat-box {
+      border: 1px solid var(--line);
+      background: rgba(18, 53, 91, .75);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 240px;
+    }
+    .chat-log {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: .9rem;
+    }
+    .chat-msg small { font: 400 .72rem var(--mono); color: var(--signal); margin-right: 8px; }
+    .chat-compose {
+      display: flex;
+      border-top: 1px solid var(--line);
+    }
+    .chat-compose input {
+      flex: 1;
+      padding: 12px 16px;
+      background: transparent;
+      border: 0;
+      color: var(--ink);
+      font: 400 .9rem var(--sans);
+    }
+    .chat-compose button {
+      background: var(--ink-bright);
+      color: var(--bg);
+      border: 0;
+      padding: 0 20px;
+      font: 600 .8rem var(--sans);
+      cursor: pointer;
+    }
+
+    /* Contact & Footer */
+    .contact { padding: 64px 0 86px; border-top: 1px solid var(--line); }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
+    .contact h2 {
+      font: 400 clamp(2.7rem, 5vw, 4.5rem)/.95 var(--serif);
+      letter-spacing: -.04em;
+      margin: 0;
+    }
+    .contact p { color: var(--muted); max-width: 42ch; }
+    .contact-form { display: grid; gap: 17px; }
+    .contact-form label { font-size: .75rem; color: var(--muted); }
+    .contact-form input,
+    .contact-form textarea {
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+      padding: 10px 0;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .45);
+      border-radius: 0;
+      font: 400 .95rem var(--sans);
+      resize: vertical;
+    }
+    .contact-form button {
+      justify-self: start;
+      background: var(--ink-bright);
+      color: var(--bg);
+      border: 0;
+      padding: 12px 18px;
+      font: 600 .83rem var(--sans);
+      cursor: pointer;
+    }
+    .form-note { font: 400 .68rem var(--mono); color: var(--muted); min-height: 1em; }
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 0;
+      color: var(--muted);
+      font: 400 .68rem var(--mono);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Motion & Responsive */
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(18px); filter: blur(5px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+    @media (max-width: 800px) {
+      .wrap { width: min(var(--max), calc(100% - 40px)); }
+      .mast { height: 66px; }
+      .mast-inner { gap: 18px; }
+      nav { gap: 19px; }
+      .home-hero, .hero-inner { min-height: min(760px, calc(100svh - 66px)); }
+      .scene-wash {
+        background:
+          linear-gradient(90deg, rgba(18, 53, 91, .94), rgba(18, 53, 91, .65) 70%, rgba(18, 53, 91, .38)),
+          linear-gradient(0deg, rgba(18, 53, 91, .76), transparent 50%);
+      }
+      .hero-copy h1 { font-size: clamp(3.7rem, 12vw, 6.5rem); }
+      .home-lower-grid { grid-template-columns: 1fr; gap: 44px; }
+      .page { padding: 64px 0 80px; }
+      .page-head { grid-template-columns: 1fr; gap: 16px; }
+      .page-head .eyebrow { margin-bottom: 0; }
+      .project { gap: 26px; }
+      .project-art { min-height: 275px; }
+      .career-row { grid-template-columns: 1fr; gap: 6px; }
+      .stack-grid { grid-template-columns: repeat(2, 1fr); }
+      .stack-col:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+      .stack-col:nth-child(4) { border-top: 1px solid var(--line); }
+      .pipeline-steps { grid-template-columns: repeat(2, 1fr); }
+      .notes-grid { grid-template-columns: 1fr; }
+      .community-grid { grid-template-columns: 1fr; }
+      .contact-inner { gap: 35px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 36px); }
+      .mast { height: 62px; }
+      .brand { font-size: 1.02rem; }
+      nav { gap: 15px; }
+      nav a { font-size: .78rem; }
+      .home-hero, .hero-inner { min-height: calc(100svh - 62px); }
+      .hero-inner { padding: 48px 0 78px; }
+      .hero-copy h1 { font-size: clamp(3.55rem, 15vw, 5.5rem); }
+      .hero-copy .intro { font-size: .96rem; max-width: 34ch; }
+      .hero-links { gap: 8px; margin-top: 27px; }
+      .path-link { min-width: 0; flex: 1; gap: 18px; padding: 13px 12px; font-size: .78rem; }
+      .scene-meta { right: 0; bottom: 22px; font-size: .55rem; }
+      .home-lower { padding: 64px 0 70px; }
+      .home-lower h2 { font-size: 3rem; }
+      .page-head h1 { font-size: 4.2rem; }
+      .project { grid-template-columns: 1fr; gap: 19px; padding: 22px 0 30px; }
+      .project:nth-child(even) .project-art { order: 0; }
+      .project-art { min-height: 250px; }
+      .project-copy h2 { font-size: 2.35rem; }
+      .stack-grid { grid-template-columns: 1fr 1fr; }
+      .stack-col { padding: 18px 12px 18px 0; }
+      .stack-col + .stack-col { padding-left: 12px; }
+      .stack-col:nth-child(odd) { padding-left: 0; border-left: 0; }
+      .stack-col:nth-child(3), .stack-col:nth-child(4) { border-top: 1px solid var(--line); }
+      .pipeline-steps, .town-metrics { grid-template-columns: 1fr; }
+      .life-grid { gap: 10px; }
+      .life-item, .life-item:first-child, .life-item:nth-child(4), .life-item:nth-child(5) {
+        grid-column: span 6;
+        min-height: 210px;
+      }
+      .life-item:first-child { grid-column: span 12; min-height: 300px; }
+      .life-item h2 { font-size: 1.45rem; left: 13px; bottom: 12px; }
+      .life-item .placeholder { left: 13px; top: 12px; font-size: .52rem; }
+      .contact-inner { grid-template-columns: 1fr; gap: 32px; }
+      .footer { font-size: .58rem; flex-wrap: wrap; }
+    }
+  </style>
 </head>
 <body>
-  <app-root></app-root>
+  <header class="mast">
+    <div class="mast-inner wrap">
+      <a class="brand" href="#/home">Joshua<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#/home" data-nav="home">Home</a>
+        <a href="#/profession" data-nav="profession">Profession</a>
+        <a href="#/labs" data-nav="labs">Labs</a>
+        <a href="#/lifestyle" data-nav="lifestyle">Lifestyle</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section data-page="home">
+      <div class="home-hero" id="hero">
+        <canvas id="scene" aria-label="Abstract 3D scene showing people moving through a public space"></canvas>
+        <div class="scene-wash"></div>
+        <div class="hero-inner wrap">
+          <div class="hero-copy">
+            <p class="kicker">Analytics · people · places</p>
+            <h1>I make movement <em>visible.</em></h1>
+            <p class="intro">I build data pipelines, spatial visualisations, and web tools that help us understand how people move through the places we share.</p>
+            <div class="hero-links">
+              <a class="path-link" href="#/profession"><span>Explore Profession</span><span aria-hidden="true">↗</span></a>
+              <a class="path-link secondary" href="#/lifestyle"><span>Explore Lifestyle</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="scene-meta">
+            <span class="live-dot"></span> Generative crowd study <span>·</span> synthetic scene
+          </div>
+        </div>
+      </div>
+
+      <section class="home-lower wrap">
+        <div class="home-lower-grid">
+          <div>
+            <p class="kicker">A little about me</p>
+            <h2>Making complex places easier to understand.</h2>
+            <p>Senior Analyst &amp; Analytics Engineer at Buro Happold with 6+ years across crowd simulation, full-stack web platforms, and 3D digital twins. Outside work, I’m training, climbing, rating park benches, or walking my dog.</p>
+          </div>
+          <div>
+            <a class="home-feature" href="#/profession">
+              <div>
+                <small>Profession</small>
+                <h3>Analytics, crowd flow and project work</h3>
+              </div>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="home-feature" href="#/labs">
+              <div>
+                <small>Labs</small>
+                <h3>Live data pipelines, transport &amp; web experiments</h3>
+              </div>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="home-feature" href="#/lifestyle">
+              <div>
+                <small>Lifestyle</small>
+                <h3>Training notes, bench ratings and everyday life</h3>
+              </div>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- PROFESSION -->
+    <section data-page="profession" class="page wrap" hidden>
+      <div class="page-head">
+        <p class="eyebrow">Professional · selected work</p>
+        <h1>Profession</h1>
+        <p>Analytics engineering, crowd movement and the systems that turn raw data into useful insight.</p>
+      </div>
+
+      <div class="projects">
+        <p class="section-label">Selected projects · illustrative placeholders</p>
+        <article class="project">
+          <div class="project-art art-city">
+            <span class="art-label">Synthetic illustration · replace with project image</span>
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">Crowd flow · 25+ consultancy projects</p>
+            <h2>Understanding movement in public venues</h2>
+            <p>Lead technical people-flow modeller across major cultural and transport venues including the British Museum, Heathrow Security Terminals, and OVG Manchester Arena—using Python, Grasshopper, and SmartMove to cut scenario setup from days to hours.</p>
+            <div class="project-meta">
+              <span class="tag">Python</span>
+              <span class="tag">Grasshopper</span>
+              <span class="tag">SmartMove</span>
+              <span class="tag">Rhino3D</span>
+            </div>
+            <a class="project-link" href="#contact">Request case study details <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-art art-station">
+            <span class="art-label">Project image placeholder · replace with approved image</span>
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">Analytics engineering · full-stack</p>
+            <h2>Secure crowd visualisation platform</h2>
+            <p>Architected a containerised crowd visualisation web application using Django REST, PostgreSQL, and Angular on Azure with GitHub CI/CD. Built an automated analytics engine generating 10+ KPIs from trace files and hardened security against OWASP Top 10 standards.</p>
+            <div class="project-meta">
+              <span class="tag">Django REST</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Angular</span>
+              <span class="tag">Azure / Docker</span>
+            </div>
+            <a class="project-link" href="#contact">Discuss architecture <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <p class="project-footnote">Project visuals are placeholders. Add approved public links and verify client permissions before publishing.</p>
+      </div>
+
+      <div class="career-section">
+        <p class="section-label">Experience &amp; education</p>
+        <div class="career-list">
+          <div class="career-row">
+            <span class="career-period">Oct 2026 – Present</span>
+            <div>
+              <h3>Buro Happold — Senior Analyst</h3>
+              <p>Eliminating simulation workflow bottlenecks with automated Grasshopper and Python pipelines, cutting wall and scenario generation from days/hours down to minutes.</p>
+            </div>
+          </div>
+          <div class="career-row">
+            <span class="career-period">Sept 2023 – Sept 2026</span>
+            <div>
+              <h3>Buro Happold — Analytics Engineer</h3>
+              <p>Built full-stack Django/Angular/PostgreSQL dashboards, ThreeJS queue visualisers, and a React + Bentley iTwin digital twin for live client demos (Apple, Ford, Heathrow, Trinity College Dublin).</p>
+            </div>
+          </div>
+          <div class="career-row">
+            <span class="career-period">Sept 2019 – Aug 2023</span>
+            <div>
+              <h3>Buro Happold — Apprentice Analyst &amp; UWE BSc (1st Class Honours)</h3>
+              <p>Supported 25+ pedestrian flow studies while completing a First-Class BSc in Digital &amp; Technology Solutions (Database Management 84%, Data Analysis 77%).</p>
+            </div>
+          </div>
+          <div class="career-row">
+            <span class="career-period">Sept 2015 – June 2019</span>
+            <div>
+              <h3>Queen’s University Belfast — BSc Physics</h3>
+              <p>Strong quantitative foundation in Computational Modelling (84%), Computational Methods (82%), and Mathematics for Physics (89%).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-section">
+        <p class="section-label">Tools I work with</p>
+        <div class="stack-grid">
+          <div class="stack-col">
+            <h3>Data &amp; code</h3>
+            <p>Python<br>SQL<br>TypeScript<br>JavaScript<br>C++ / C#</p>
+          </div>
+          <div class="stack-col">
+            <h3>Products</h3>
+            <p>Django REST<br>Angular<br>React<br>Three.js<br>Node-Red</p>
+          </div>
+          <div class="stack-col">
+            <h3>Platforms</h3>
+            <p>Azure (DP-900)<br>PostgreSQL<br>Docker<br>GitHub CI/CD<br>Linux / Proxmox</p>
+          </div>
+          <div class="stack-col">
+            <h3>Places &amp; models</h3>
+            <p>QGIS<br>Rhino3D<br>Grasshopper<br>Bentley iTwin<br>SmartMove</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LABS -->
+    <section data-page="labs" class="page wrap" hidden>
+      <div class="page-head">
+        <p class="eyebrow">Independent work · pipelines</p>
+        <h1>Labs</h1>
+        <p>Functional tools powered by real data pipelines, scraping workflows, and playful browser interactions.</p>
+      </div>
+
+      <div class="pipeline-strip">
+        <p class="eyebrow">System architecture · Public Transport Pipeline</p>
+        <div class="pipeline-steps">
+          <div class="pipeline-step"><strong>1. Extract</strong><span>Python scraper + UK Bus Open Data / GTFS feeds</span></div>
+          <div class="pipeline-step"><strong>2. Transform</strong><span>Normalise stops, compute headway &amp; delay deltas</span></div>
+          <div class="pipeline-step"><strong>3. Load</strong><span>PostgreSQL + PostGIS time-series storage</span></div>
+          <div class="pipeline-step"><strong>4. Serve</strong><span>Django REST cached JSON endpoints</span></div>
+          <div class="pipeline-step"><strong>5. Visualise</strong><span>Town explorer &amp; service gap heatmaps</span></div>
+        </div>
+      </div>
+
+      <div class="projects">
+        <p class="section-label">Personal projects · interactive preview</p>
+        <article class="project">
+          <div class="project-art art-city">
+            <span class="art-label">Synthetic illustration · replace with live map</span>
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">Open data · transport pipeline</p>
+            <h2>Town transport, made explorable</h2>
+            <p>An automated pipeline scraping and comparing public transport frequency, delays, and "dead zones" across selected UK towns.</p>
+            <div class="town-explorer">
+              <div class="town-bar">
+                <label for="town-select">Preview town data (placeholder)</label>
+                <select id="town-select">
+                  <option value="bath">Bath</option>
+                  <option value="bristol">Bristol</option>
+                  <option value="belfast">Belfast / Bangor</option>
+                </select>
+              </div>
+              <div class="town-metrics" id="town-metrics"></div>
+            </div>
+            <div class="project-meta">
+              <span class="tag">Python Scraper</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Data Pipelines</span>
+              <span class="tag">Mapping</span>
+            </div>
+            <a class="project-link" href="#contact">Connect live feed <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-art art-station">
+            <span class="art-label">Synthetic illustration · replace with game screenshot</span>
+          </div>
+          <div class="project-copy">
+            <p class="eyebrow">Web game · in progress</p>
+            <h2>A tiny game for the browser</h2>
+            <p>A placeholder for custom web games and playful ThreeJS experiments. Show a playable embed or short clip, explain the idea, and link to the source code when it is ready.</p>
+            <div class="project-meta">
+              <span class="tag">Three.js</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Interaction</span>
+            </div>
+            <a class="project-link" href="#contact">Play or view source <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <p class="project-footnote">Town metrics above are illustrative placeholders ready to be wired to your live Django/PostgreSQL API.</p>
+      </div>
+    </section>
+
+    <!-- LIFESTYLE -->
+    <section data-page="lifestyle" class="page wrap" hidden>
+      <div class="page-head life-intro">
+        <p class="eyebrow">Personal · field notes</p>
+        <h1>Lifestyle</h1>
+        <p>Training, fresh air, bench ratings, good food and a familiar four-legged sidekick. A journal in progress.</p>
+      </div>
+
+      <div class="life-grid">
+        <article class="life-item">
+          <div class="life-visual visual-bjj"></div>
+          <span class="placeholder">Photo placeholder · add your own</span>
+          <h2>Brazilian jiu-jitsu</h2>
+        </article>
+        <article class="life-item">
+          <div class="life-visual visual-gym"></div>
+          <span class="placeholder">Photo placeholder</span>
+          <h2>Gym</h2>
+        </article>
+        <article class="life-item">
+          <div class="life-visual visual-boulder"></div>
+          <span class="placeholder">Photo placeholder</span>
+          <h2>Bouldering</h2>
+        </article>
+        <article class="life-item">
+          <div class="life-visual visual-hike"></div>
+          <span class="placeholder">Photo placeholder</span>
+          <h2>Hiking</h2>
+        </article>
+        <article class="life-item">
+          <div class="life-visual visual-dog"></div>
+          <span class="placeholder">Illustrative dog placeholder</span>
+          <h2>My dog</h2>
+        </article>
+      </div>
+      <p class="life-caption">Replace the graphic placeholders with your own photographs, training tips and favourite trails.</p>
+
+      <div class="field-notes">
+        <p class="section-label">Bench &amp; food ratings · micro-blog placeholders</p>
+        <div class="notes-grid">
+          <article class="note-card">
+            <div class="note-top">
+              <h3>Royal Crescent Lower Bench</h3>
+              <span class="note-score">9.2 / 10</span>
+            </div>
+            <p>Golden hour sun, wide lawn view, and plenty of space for the dog to settle.</p>
+            <div class="note-criteria">View 10 · Comfort 8 · Dog-Friendly Yes</div>
+          </article>
+          <article class="note-card">
+            <div class="note-top">
+              <h3>[Local Food Spot Placeholder]</h3>
+              <span class="note-score">8.8 / 10</span>
+            </div>
+            <p>Ideal post-bouldering meal. Add your favourite dish, neighbourhood, and price tier.</p>
+            <div class="note-criteria">Flavour 9 · Value 8 · Vibe 9</div>
+          </article>
+          <article class="note-card">
+            <div class="note-top">
+              <h3>[Quiet Park Bench #2]</h3>
+              <span class="note-score">7.6 / 10</span>
+            </div>
+            <p>Shaded morning coffee stop along the weekend walk. Solid backrest, low foot traffic.</p>
+            <div class="note-criteria">Quietness 9 · Shade 9 · Coffee Nearby Yes</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY CHAT ROOMS -->
+    <section class="community wrap" id="community">
+      <p class="kicker">Community · topic rooms (prototype)</p>
+      <div class="community-grid">
+        <div class="room-list" role="group" aria-label="Chat rooms">
+          <button class="room-btn" data-room="transit" aria-pressed="true">#local-transit</button>
+          <button class="room-btn" data-room="pipelines" aria-pressed="false">#data-pipelines</button>
+          <button class="room-btn" data-room="bjj" aria-pressed="false">#bjj-bouldering</button>
+          <button class="room-btn" data-room="benches" aria-pressed="false">#benches-and-food</button>
+        </div>
+        <div class="chat-box">
+          <div class="chat-log" id="chat-log" aria-live="polite"></div>
+          <form class="chat-compose" id="chat-form">
+            <input id="chat-input" type="text" placeholder="Drop a message in this room (local preview)..." aria-label="Chat message">
+            <button type="submit">Post</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact wrap" id="contact">
+      <div class="contact-inner">
+        <div>
+          <p class="kicker">Say hello</p>
+          <h2>Have a good question or a project in mind?</h2>
+          <p>Use this space for a direct email note, collaboration inquiry, or a bench recommendation.</p>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <label>Your name<input name="name" required autocomplete="name" placeholder="Name"></label>
+          <label>Your email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+          <label>Message<textarea name="message" rows="2" required placeholder="What would you like to talk about?"></textarea></label>
+          <button type="submit">Send a note ↗</button>
+          <output class="form-note" id="form-note">Review prototype · connect backend email worker before publishing</output>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>Joshua Dalangin · portfolio concept</span>
+    <span>Built around people, places and patterns.</span>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    (() => {
+      // 1. Hash-based Page Routing
+      const pages = [...document.querySelectorAll('[data-page]')];
+      const nav = [...document.querySelectorAll('[data-nav]')];
+      function route() {
+        let name = location.hash.replace(/^#\/?/, '').split('/')[0] || 'home';
+        if (!['home', 'profession', 'labs', 'lifestyle'].includes(name)) name = 'home';
+        pages.forEach(p => { p.hidden = p.dataset.page !== name; });
+        nav.forEach(a => a.dataset.nav === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+      addEventListener('hashchange', route);
+      route();
+
+      // 2. Town Explorer Preview (Labs)
+      const townData = {
+        bath: { routes: '24', onTime: '86%', headway: '14 min avg' },
+        bristol: { routes: '68', onTime: '79%', headway: '11 min avg' },
+        belfast: { routes: '52', onTime: '91%', headway: '9 min avg' }
+      };
+      const townSelect = document.getElementById('town-select');
+      const townMetrics = document.getElementById('town-metrics');
+      function renderTown(key) {
+        const d = townData[key];
+        townMetrics.innerHTML = `
+          <div class="town-metric"><small>Routes Tracked</small><strong>${d.routes}</strong></div>
+          <div class="town-metric"><small>On-Time Rate</small><strong>${d.onTime}</strong></div>
+          <div class="town-metric"><small>Avg. Headway</small><strong>${d.headway}</strong></div>
+        `;
+      }
+      townSelect.addEventListener('change', e => renderTown(e.target.value));
+      renderTown('bath');
+
+      // 3. Community Chat Rooms Preview
+      const rooms = {
+        transit: [
+          { user: 'Josh', text: 'Working on scraping local bus headways into PostgreSQL.' },
+          { user: 'Visitor', text: 'Would love to see Sunday evening gaps visualised.' }
+        ],
+        pipelines: [
+          { user: 'Josh', text: 'Django + Docker + GitHub Actions keeping the scrapers scheduled.' }
+        ],
+        bjj: [
+          { user: 'Josh', text: 'Drilling sweeps this week—any good bouldering gyms nearby?' }
+        ],
+        benches: [
+          { user: 'Josh', text: 'Added a 9.2/10 bench rating near Royal Crescent.' }
+        ]
+      };
+      let activeRoom = 'transit';
+      const chatLog = document.getElementById('chat-log');
+      const roomBtns = [...document.querySelectorAll('.room-btn')];
+      function renderChat() {
+        chatLog.innerHTML = rooms[activeRoom]
+          .map(m => `<div class="chat-msg"><small>${m.user}</small><span>${m.text}</span></div>`)
+          .join('');
+      }
+      roomBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeRoom = btn.dataset.room;
+          roomBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          renderChat();
+        });
+      });
+      document.getElementById('chat-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('chat-input');
+        const val = input.value.trim();
+        if (!val) return;
+        rooms[activeRoom].push({ user: 'You', text: val });
+        input.value = '';
+        renderChat();
+      });
+      renderChat();
+
+      // 4. Contact Form Preview
+      document.getElementById('contact-form').addEventListener('submit', e => {
+        e.preventDefault();
+        document.getElementById('form-note').textContent = 'Prototype only · connect this form before publishing.';
+      });
+
+      // 5. Three.js Crowd Scene
+      const hero = document.getElementById('hero');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!window.THREE) {
+        hero.classList.add('scene-fallback');
+        return;
+      }
+
+      let renderer;
+      try {
+        const canvas = document.getElementById('scene');
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+      } catch {
+        hero.classList.add('scene-fallback');
+        return;
+      }
+
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.7));
+      renderer.setClearColor(0x12355b, 1);
+      renderer.outputEncoding = THREE.sRGBEncoding;
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x12355b, .027);
+
+      const camera = new THREE.PerspectiveCamera(42, 1, .1, 100);
+      camera.position.set(0, 8, 19);
+      camera.lookAt(0, 2, 0);
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x420039, 2));
+      const key = new THREE.DirectionalLight(0xff570a, 1.8);
+      key.position.set(-6, 12, 4);
+      scene.add(key);
+      const warm = new THREE.PointLight(0xd72638, 24, 22);
+      warm.position.set(8, 4, 0);
+      scene.add(warm);
+
+      const mat = (color, roughness = .8, metalness = 0) =>
+        new THREE.MeshStandardMaterial({ color, roughness, metalness });
+
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), mat(0x12355b));
+      ground.rotation.x = -Math.PI / 2;
+      ground.position.y = -.04;
+      scene.add(ground);
+
+      const floorLines = new THREE.Group();
+      const lineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .34 });
+      for (let i = -14; i <= 14; i++) {
+        const a = new THREE.Vector3(i * .8, .012, -14);
+        const b = new THREE.Vector3(i * .8, .012, 14);
+        floorLines.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), lineMat));
+        const c = new THREE.Vector3(-14, .012, i);
+        const d = new THREE.Vector3(14, .012, i);
+        floorLines.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([c, d]), lineMat));
+      }
+      scene.add(floorLines);
+
+      const architecture = new THREE.Group();
+      const archMat = mat(0x420039);
+      const edgeMat = mat(0xd72638);
+      const windowMat = new THREE.MeshBasicMaterial({ color: 0xff570a, transparent: true, opacity: .55 });
+
+      function box(parent, w, h, d, x, y, z, m) {
+        const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+        o.position.set(x, y, z);
+        parent.add(o);
+        return o;
+      }
+
+      // Low architectural forms create a public concourse, leaving a clear central flow corridor.
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < 5; i++) {
+          const z = -7 + i * 3.2;
+          const h = 2.4 + ((i * 7) % 4) * .64;
+          const w = 2.5 + (i % 2) * .7;
+          box(architecture, w, h, 2.2, side * (5.8 + (i % 2) * .9), h / 2, z, i % 2 ? archMat : edgeMat);
+          for (let row = 0; row < 2; row++) {
+            for (let col = 0; col < 2; col++) {
+              box(architecture, .42, .62, .025, side * (5.8 + (i % 2) * .9) + (col - .5) * .8, h * .42 + row * .9, z - 1.115, windowMat);
+            }
+          }
+        }
+      }
+      scene.add(architecture);
+
+      const routeMat = new THREE.LineBasicMaterial({ color: 0xff570a, transparent: true, opacity: .85 });
+      const routeMat2 = new THREE.LineBasicMaterial({ color: 0xd72638, transparent: true, opacity: .8 });
+
+      function path(points, material) {
+        const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)));
+        const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(120)), material);
+        scene.add(line);
+        return curve;
+      }
+
+      const routeA = path([[-8, .06, 6], [-4, .06, 3], [-1, .06, 0], [1, .06, -3], [5, .06, -6]], routeMat);
+      const routeB = path([[8, .07, 7], [3, .07, 4], [1, .07, 1], [-1, .07, -2], [-6, .07, -6]], routeMat2);
+
+      const dots = [];
+      const crowdMat = [mat(0xffffff), mat(0xff570a), mat(0xd72638), mat(0xffffff)];
+      for (let i = 0; i < 56; i++) {
+        const group = new THREE.Group();
+        const m = crowdMat[i % crowdMat.length];
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(.13, .18, .45, 8), m);
+        body.position.y = .34;
+        group.add(body);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(.115, 8, 7), mat(0xffffff));
+        head.position.y = .67;
+        group.add(head);
+        const leg1 = box(group, .07, .24, .08, 0, .1, .04, mat(0x420039));
+        const leg2 = box(group, .07, .24, .08, 0, .1, -.04, mat(0x420039));
+        group.userData = {
+          legs: [leg1, leg2],
+          seed: i * .71,
+          route: i % 2 ? routeA : routeB,
+          speed: .035 + (i % 7) * .003,
+          offset: (i % 9) * .04
+        };
+        scene.add(group);
+        dots.push(group);
+      }
+
+      const rings = [];
+      for (let i = 0; i < 5; i++) {
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(.35 + i * .23, .012, 4, 48),
+          new THREE.MeshBasicMaterial({ color: i % 2 ? 0xffffff : 0xff570a, transparent: true, opacity: .42 - i * .05 })
+        );
+        ring.rotation.x = Math.PI / 2;
+        ring.position.set(-.3, .2 + i * .025, -.9);
+        scene.add(ring);
+        rings.push(ring);
+      }
+
+      const mouse = { x: 0, y: 0 };
+      hero.addEventListener('pointermove', e => {
+        const r = hero.getBoundingClientRect();
+        mouse.x = (e.clientX - r.left) / r.width - .5;
+        mouse.y = (e.clientY - r.top) / r.height - .5;
+      });
+
+      function resize() {
+        const w = hero.clientWidth;
+        const h = hero.clientHeight;
+        if (!w || !h) return;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        if (reduced) renderer.render(scene, camera);
+      }
+      new ResizeObserver(resize).observe(hero);
+      resize();
+
+      let visible = true;
+      new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }).observe(hero);
+
+      function updateCrowd(t) {
+        dots.forEach(p => {
+          const d = p.userData;
+          const u = (t * d.speed + d.offset) % 1;
+          const q = d.route.getPointAt(u);
+          p.position.set(q.x + Math.sin(t + d.seed) * .16, 0, q.z + Math.cos(t * .7 + d.seed) * .32);
+          p.rotation.y = Math.atan2(d.route.getTangentAt(u).x, d.route.getTangentAt(u).z);
+          const swing = reduced ? 0 : Math.sin(t * 7 + d.seed) * .08;
+          d.legs[0].rotation.x = swing;
+          d.legs[1].rotation.x = -swing;
+        });
+      }
+
+      if (reduced) {
+        updateCrowd(2.5);
+        renderer.render(scene, camera);
+        return;
+      }
+
+      function render(now) {
+        requestAnimationFrame(render);
+        if (!visible) return;
+        const t = now * .001;
+        updateCrowd(t);
+        rings.forEach((r, i) => {
+          r.scale.setScalar(1 + Math.sin(t * 1.4 + i) * .07);
+          r.material.opacity = .25 + Math.sin(t * 1.4 + i) * .12;
+        });
+        camera.position.x += (mouse.x * 1.4 - camera.position.x * .01) * .025;
+        camera.position.y += (7.5 - mouse.y * 1.1 - camera.position.y) * .018;
+        camera.lookAt(mouse.x * .7, 1.5, 0);
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(render);
+    })();
+  </script>
 </body>
 </html>
